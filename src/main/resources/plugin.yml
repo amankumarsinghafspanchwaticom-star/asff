@@ -1,0 +1,58 @@
+name: TearsSMPMythicItem
+version: 2.0.4
+main: com.tearssmp.mythic.TearsMythicPlugin
+api-version: '1.21.11'
+description: Unified Tears SMP plugin — Arachnaid Axe, Dragon Egg, Cleric's Bag, Hunter Compass, Wizard's Crossbow, Underworld Dimension, Secret Forge Compass, LifeStealZ Revive Anvil, and Wemmbu-Style Orbital Strike Cannon.
+
+commands:
+  tearssmp:
+    description: Commands for Tears SMP Mythic Items & Underworld
+    aliases: [tsmp, mythic, arachnaid, dragonegg, clericsbag, hc, wc]
+    usage: /tearssmp <give|open|menu|charge|reset|unlock|hunt|uw|status|pack|reload> [args]
+    permission: tearssmp.use
+
+permissions:
+  tearssmp.admin:
+    description: Full admin access to Tears SMP plugin commands
+    default: op
+    children:
+      tearssmp.admin.give: true
+      tearssmp.admin.charge: true
+      tearssmp.admin.reset: true
+      tearssmp.admin.unlock: true
+      tearssmp.admin.hunt: true
+      tearssmp.admin.underworld: true
+      tearssmp.admin.status: true
+      tearssmp.admin.pack: true
+      tearssmp.admin.reload: true
+      tearssmp.use: true
+  tearssmp.admin.give:
+    default: op
+  tearssmp.admin.charge:
+    default: op
+  tearssmp.admin.reset:
+    default: op
+  tearssmp.admin.unlock:
+    default: op
+  tearssmp.admin.hunt:
+    default: op
+  tearssmp.admin.underworld:
+    default: op
+  tearssmp.admin.status:
+    default: op
+  tearssmp.admin.pack:
+    default: op
+  tearssmp.admin.reload:
+    default: op
+  tearssmp.use:
+    description: Allows crafting and using Tears SMP items
+    default: true
+  tearssmp.hunter.exempt:
+    description: Exempts player from Hunter Compass targeting
+    default: false
+  tearssmp.crossbow.cooldown.bypass:
+    description: Bypasses Wizard's Crossbow 2-minute switch cooldown
+    default: false
+  tearssmp.underworld.bypass:
+    description: Bypasses Underworld anti-TP/anti-build/sealed-chamber rules (false by default even for OPs)
+    default: false

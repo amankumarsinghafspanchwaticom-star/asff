@@ -1,0 +1,447 @@
+# ==============================================================================
+# Tears SMP Unified Plugin Configuration (Paper 1.21.11) — v2.0.4
+# ==============================================================================
+
+global:
+  # Mythic & special items stay strictly in player inventories — blocked from
+  # chests, shulkers, barrels, bundles, ender chests, hoppers, dispensers, item frames
+  inventory-only-storage: true
+  prevent-rename: true
+  # Broadcasts ONLY for true Mythics (Arachnaid Axe, Dragon Egg, Cleric's Bag, Wizard's Crossbow)
+  # Hunter Compass, Forge Compass, and Orbital Strike Rod NEVER broadcast in chat
+  broadcast-wielder-changes: true
+
+resource-pack:
+  enabled: true
+  use-built-in-host: false
+  public-host: ""
+  port: 25580
+  custom-url: "https://download.mc-packs.net/pack/d59b69b05dba9d61d8301817bf33714763c5fb0f.zip"
+  required: false
+  prompt: "<dark_red><bold>Tears SMP</bold></dark_red> <gray>Mythic Weapon Texture Pack</gray>"
+
+# ------------------------------------------------------------------------------
+# 1. ARACHNAID AXE (Hidden Sharpness XII | 60s Web Trap | Wall Crawl | 1-Craft)
+# ------------------------------------------------------------------------------
+arachnaid-axe:
+  name: "<gradient:#990018:#FF2A4D><bold>ARACHNAID AXE</bold></gradient>"
+  custom-model-data: "arachnaid_axe"
+  sharpness-level: 12
+  hide-enchantment-tooltip: true
+  allow-netherite-repair: true
+  combat-particles: true
+  one-craft-limit: true
+  broadcast-on-craft: true
+  broadcast-on-unlock: true
+  broadcast-wielder: true
+  lore:
+    - "<dark_red>Mythic Artifact</dark_red> <dark_gray>|</dark_gray> <gray>Forged of Venom & Crimson</gray>"
+    - ""
+    - "<red><bold>Abilities:</bold></red>"
+    - "<gray>▸ Crouch + Look Down + Right-Click:</gray> <white>Spider Web Trap</white>"
+    - "<gray>▸ Double Right-Click Wall:</gray> <white>Scaffolding Wall Crawl</white>"
+    - "<dark_gray>  W/S Up-Down | A/D Left-Right | Release = Instant Stop</dark_gray>"
+    - "<dark_gray>  Space/Shift Detach</dark_gray>"
+    - ""
+    - "<dark_gray>Unique 1-Craft | Indestructible Drop | Inventory Only</dark_gray>"
+  crafting:
+    enabled: true
+    shape:
+      - "GEG"
+      - "FAF"
+      - "GEG"
+    ingredients:
+      G: ENCHANTED_GOLDEN_APPLE
+      E: EMERALD_ORE
+      F: FERMENTED_SPIDER_EYE
+      A: DIAMOND_AXE
+  spider-web:
+    cooldown-seconds: 60
+    range-half-width: 4.0
+    range-vertical: 4.0
+    min-look-down-pitch: 45.0
+    max-ground-search-depth: 5
+    consume-cooldown-on-miss: false
+    target-creative: false
+    target-mobs: false
+  wall-climb:
+    double-click-window-ms: 420
+    max-wall-aim-distance: 3.2
+    wall-attach-distance: 0.95
+    climb-up-speed: 0.25
+    climb-down-speed: 0.24
+    strafe-speed: 0.22
+    wall-hug-force: 0.08
+    jump-off-push: 0.36
+    jump-off-upward: 0.38
+    cancel-grace-ms: 180
+  special-webs:
+    drop-items-on-break: false
+    creative-admin-can-break: true
+
+# ------------------------------------------------------------------------------
+# 2. DRAGON EGG (Vanilla Name & Glint | 200-Block Throw | 8x8 Breath)
+# ------------------------------------------------------------------------------
+dragon-egg:
+  keep-normal-name: true
+  keep-normal-glint: true
+  prevent-place: true
+  indestructible-drop: true
+  broadcast-wielder: true
+  show-bossbar-while-held: true
+  charge-only-when-held: false
+  dragons-throw:
+    charge-interval-seconds: 2
+    charge-per-interval: 1
+    max-charge: 100
+    min-charge-to-fire: 1
+    max-launch-height-blocks: 200.0
+    target-range-blocks: 24.0
+    double-click-window-ms: 450
+    target-creative: false
+    target-mobs: false
+  dragons-breath:
+    area-half-width: 4.0
+    duration-seconds: 10
+    cooldown-seconds: 60
+    damage-interval-ticks: 10
+    damage-per-pulse: 3.0
+    min-look-down-pitch: 45.0
+    double-click-window-ms: 450
+    target-creative: false
+    target-mobs: false
+
+# ------------------------------------------------------------------------------
+# 3. CLERIC'S BAG (16 Ordered Potions | Modded GUI Only | 1-Craft Lock)
+# ------------------------------------------------------------------------------
+clerics-bag:
+  name: "<gold><bold>Cleric's Bag</bold></gold>"
+  max-potions: 16
+  enchantment-glint: true
+  throw-speed: 1.25
+  throw-cooldown-ms: 150
+  show-particles: true
+  lore-preview-count: 5
+  one-craft-limit: true
+  indestructible-drop: true
+  broadcast-on-craft: true
+  broadcast-on-unlock: true
+  broadcast-wielder: true
+  crafting:
+    enabled: true
+    require-empty-bundle: true
+
+# ------------------------------------------------------------------------------
+# 4. HUNTER COMPASS (Special Item | Unlimited Craft | Zero Chat Spam)
+#    - Hunted player cannot use TP commands (Pearls & Chorus ALLOWED)
+#    - Hunter CAN TP freely
+#    - Exact 1-heart transfer (no double deduction, no 3rd-quit heart dupe)
+# ------------------------------------------------------------------------------
+hunter-compass:
+  name: "<gradient:#B3001B:#FF4D4D><bold>HUNTER COMPASS</bold></gradient>"
+  enchantment-glint: true
+  indestructible-drop: true
+  lore:
+    - "<dark_red>Special Tracking Item</dark_red>"
+    - ""
+    - "<gray>▸ Right-Click:</gray> <white>Select an online target to hunt</white>"
+    - "<gray>▸ Tracking:</gray> <white>Points toward target (same dimension only)</white>"
+    - "<gray>▸ Within 500 Blocks:</gray> <white>1-Hour Timer + 3D Tracking Ray</white>"
+    - "<dark_gray>Unlimited Crafting | Consumed After Hunt</dark_gray>"
+  crafting:
+    enabled: true
+    shape:
+      - "DGD"
+      - "OKO"
+      - "DTD"
+    ingredients:
+      D: DIAMOND_BLOCK
+      G: ENCHANTED_GOLDEN_APPLE
+      O: OMINOUS_TRIAL_KEY
+      K: COMPASS
+      T: TRIAL_KEY
+  hunt:
+    close-range-blocks: 500.0
+    escape-timer-seconds: 3600
+    pause-timer-on-dimension-change: true
+    consume-compass-on-escape: true
+    ray-length-blocks: 24.0
+    ray-step-blocks: 0.75
+    max-disconnect-strikes: 3
+    block-elytra: true
+    block-trident: true
+    block-trident-melee: true
+    block-hunted-tp: true
+    exclude-creative-targets: false
+    blocked-tp-commands:
+      - "tp"
+      - "tpa"
+      - "tpaccept"
+      - "tpahere"
+      - "tpyes"
+      - "home"
+      - "homes"
+      - "sethome"
+      - "spawn"
+      - "warp"
+      - "warps"
+      - "back"
+      - "rtp"
+      - "wild"
+      - "tpr"
+      - "mvtp"
+      - "etp"
+      - "etpa"
+      - "ehome"
+      - "espawn"
+      - "ewarp"
+      - "eback"
+  heart-transfer:
+    enabled: true
+    # BUILTIN = Exact 1-heart transfer synced with Attribute.MAX_HEALTH (auto-prevents double deduction with LifeStealZ)
+    # COMMANDS = Run LifeStealZ console commands below (%hunter%, %victim%)
+    mode: "BUILTIN"
+    prevent-dupe-at-min-hearts: true
+    builtin:
+      min-hearts: 1
+      max-hearts: 20
+      heart-item-material: "NETHER_STAR"
+      heart-item-name: "<red><bold>❤ Stolen Heart</bold></red>"
+      heart-item-lore:
+        - "<gray>Claimed from a successful Hunter Compass hunt.</gray>"
+        - "<yellow>Right-Click to consume (+1 Max Heart)</yellow>"
+    commands:
+      on-deduct-victim:
+        - "hearts remove %victim% 1"
+      on-reward-hunter:
+        - "giveheart %hunter% 1"
+      run-victim-command-on-rejoin-if-quit: true
+
+# ------------------------------------------------------------------------------
+# 5. WIZARD'S CROSSBOW (Multishot II | Quick Charge V | Unlimited Searchable Arrows)
+# ------------------------------------------------------------------------------
+wizards-crossbow:
+  name: "<gradient:#6A0DAD:#00E5FF><bold>WIZARD'S CROSSBOW</bold></gradient>"
+  one-craft-limit: true
+  unlock-on-lost: true
+  indestructible-drop: true
+  broadcast-on-craft: true
+  broadcast-on-unlock: true
+  broadcast-wielder: true
+  enchantments:
+    multishot: 2
+    quick-charge: 5
+    mending: 1
+    unbreaking: 3
+  multishot-2-arrow-count: 5
+  reload-delay-ms: 200
+  switch-cooldown-seconds: 120
+  arcane-particles: true
+  crafting:
+    enabled: true
+    # N = NETHERITE_INGOT | O = OMINOUS_TRIAL_KEY | G = ENCHANTED_GOLDEN_APPLE | C = CROSSBOW
+    shape:
+      - "NON"
+      - "GCG"
+      - "NON"
+    ingredients:
+      N: NETHERITE_INGOT
+      O: OMINOUS_TRIAL_KEY
+      G: ENCHANTED_GOLDEN_APPLE
+      C: CROSSBOW
+
+# ------------------------------------------------------------------------------
+# 6. UNDERWORLD + SECRET FORGE COMPASS + REVIVE ANVIL + ORBITAL STRIKE CANNON
+#    (100% Secret — Zero public chat announcements)
+# ------------------------------------------------------------------------------
+underworld:
+  enabled: true
+  world-name: "world_underworld"
+  overworld-name: "world"
+  nether-name: "world_nether"
+  # Block players WITHOUT Forge Compass from exiting Nether portals past 15,000 Overworld
+  block-nether-shortcut-past: 15000
+  # Allow Endermen in Underworld so stranded 0-pearl players can grind an Ender Pearl to escape
+  allow-endermen: true
+  # Hide vanilla F3 coords + send Xaero Fair-Play disable code inside Underworld
+  hide-coordinates: true
+  # Sealed Forge Chamber radius — strictly Forge Compass holders only!
+  seal-chamber-to-compass-only: true
+  forge-chamber-radius: 18.0
+  # Commands blocked inside world_underworld (includes /spawn, /home, /sethome, /tp, /tpa, etc.)
+  blocked-commands:
+    - "spawn"
+    - "espawn"
+    - "home"
+    - "ehome"
+    - "homes"
+    - "sethome"
+    - "esethome"
+    - "tp"
+    - "etp"
+    - "tpa"
+    - "etpa"
+    - "tpaccept"
+    - "tpahere"
+    - "tpyes"
+    - "warp"
+    - "ewarp"
+    - "warps"
+    - "back"
+    - "eback"
+    - "rtp"
+    - "wild"
+    - "tpr"
+    - "mvtp"
+  # 27k Farlands Massive Portal coordinates in Overworld
+  farlands-portal:
+    world: "world"
+    x: 27000
+    y: 80
+    z: 0
+    radius: 4.5
+  # Auto-generated starter coordinates inside world_underworld (update via /tsmp uw set...)
+  spawn:
+    x: 0.5
+    y: 66.0
+    z: 42.5
+  escape-shrine:
+    x: 0
+    y: 66
+    z: 50
+  forge-anchor:
+    x: 0
+    y: 66
+    z: 0
+  cannon-core:
+    x: 0
+    y: 66
+    z: -6
+  forge-compass:
+    name: "<dark_purple><bold>Forge</bold></dark_purple>"
+    enchantment-glint: true
+    indestructible-drop: true
+    lore:
+      - "<dark_gray>Points toward what was buried.</dark_gray>"
+  revive-anchor:
+    # 1-day (24h = 86400s) cooldown on the Forge Revive Anvil
+    cooldown-seconds: 86400
+    # LifeStealZ revive command run silently from console (validated before consuming cooldown!)
+    lifestealz-revive-command: "revive %player%"
+  orbital-cannon:
+    rod-name: "<gradient:#FF1E1E:#FFB800><bold>Orbital Strike Rod</bold></gradient>"
+    # Free reload at the Forge Core with a 15-minute (900s) reload cooldown
+    reload-cooldown-seconds: 900
+    max-stab-charges: 1
+    max-nuke-charges: 1
+    aim-max-range-blocks: 200.0
+    lock-timeout-seconds: 10
+    warning-seconds: 3.5
+    spawn-protection-radius: 120.0
+    # Stab Shot: drills a deep vertical shaft down to bedrock & vaporizes water in the column
+    stab:
+      waves: 18
+      wave-interval-ticks: 2
+      tnt-yield: 4.2
+      clear-liquids: true
+    # Nuke Shot: Wemmbu-style concentric rings of TNT staggered cleanly for 20 TPS
+    nuke:
+      rings: 6
+      ring-spacing-blocks: 4.5
+      tnt-per-ring-multiplier: 8
+      drop-height-above-target: 68.0
+      ring-delay-ticks: 4
+      tnt-yield: 5.5
+
+messages:
+  prefix: "<dark_red>[Tears SMP]</dark_red> "
+  no-permission: "<red>You don't have permission to do that.</red>"
+  container-blocked: "<red>This special/mythic item must stay in your player inventory! <gray>(No chests, shulkers, barrels, bundles, or ender chests)</gray></red>"
+  rename-blocked: "<red>This item cannot be renamed!</red>"
+  enchant-blocked: "<red>This item's enchantments are locked.</red>"
+  wielder-changed-broadcast: "<gold>Now <white>{mythic}</white> <gold>is wielded by <white>{player}</white>!</gold>"
+  # Arachnaid Axe
+  web-on-cooldown: "<red>Spider Web is on cooldown: <white>{time}s</white> remaining.</red>"
+  web-no-targets: "<gray>No eligible targets on solid ground in 8x8 range.</gray>"
+  web-activated: "<green>Spider Web triggered on <white>{count}</white> target(s)!</green>"
+  web-protected: "<red>Special webs can only be broken with Shears or Water!</red>"
+  climb-start: "<green>Wall Crawl ON</green> <dark_gray>|</dark_gray> <white>W/S</white> <gray>Up/Down</gray> <dark_gray>|</dark_gray> <white>A/D</white> <gray>Left/Right</gray> <dark_gray>|</dark_gray> <yellow>Space/Shift</yellow> <gray>Detach</gray>"
+  climb-stop: "<gray>Wall Crawl ended.</gray>"
+  climb-cancelled: "<yellow>Detached from wall.</yellow>"
+  craft-locked: "<red>The ARACHNAID AXE has already been crafted! Nobody else can craft it.</red>"
+  craft-unlocked-broadcast: "<yellow>The <dark_red><bold>ARACHNAID AXE</bold></dark_red> <yellow>was lost ({reason})! Its crafting recipe is unlocked again.</yellow>"
+  craft-claimed-broadcast: "<green><white>{player}</white> has forged the <dark_red><bold>ARACHNAID AXE</bold></dark_red><green>! Nobody else can craft it now.</green>"
+  # Dragon Egg
+  throw-no-charge: "<red>Dragon's Throw needs at least <white>{min}%</white> charge!</red>"
+  throw-no-target: "<gray>No valid target in crosshair! <dark_gray>(Aim at a player within 24 blocks)</dark_gray></gray>"
+  throw-launched-caster: "<light_purple>Dragon's Throw!</light_purple> <gray>Launched <white>{target}</white> <white>{height} blocks</white> up (<white>{charge}%</white> charge)!</gray>"
+  throw-launched-victim: "<dark_purple><bold>🐉 DRAGON'S THROW!</bold></dark_purple> <red>{caster} launched you <white>{height} blocks</white> into the sky!</red>"
+  breath-on-cooldown: "<red>Dragon's Breath is on cooldown: <white>{time}s</white> remaining.</red>"
+  breath-activated: "<dark_purple>Dragon's Breath unleashed!</dark_purple> <gray>8x8 area active for <white>{duration}s</white> (You are immune).</gray>"
+  place-blocked: "<gray>The Dragon Egg cannot be placed down.</gray>"
+  # Cleric's Bag
+  empty-bag: "<gray>Cleric's Bag is empty! Shift + Right-Click to open the potion menu.</gray>"
+  bag-full: "<red>Cleric's Bag is full (<white>{max}/{max}</white>).</red>"
+  menu-only: "<red>Store potions inside the Cleric's Bag menu only! <gray>(Shift + Right-Click or Right-Click in inventory)</gray></red>"
+  potions-only: "<red>Only potions can be placed inside Cleric's Bag!</red>"
+  threw-potion: "<green>Threw <white>{potion}</white> <dark_gray>|</dark_gray> <gray>Next:</gray> <yellow>{next}</yellow> <dark_gray>(<white>{remaining}/{max}</white>)</dark_gray></green>"
+  threw-last-potion: "<green>Threw <white>{potion}</white> <dark_gray>|</dark_gray> <gray>Bag is now empty.</gray></green>"
+  bag-craft-locked: "<red>Cleric's Bag has already been crafted! Nobody else can craft it.</red>"
+  bag-craft-claimed-broadcast: "<green><white>{player}</white> has crafted the <gold><bold>Cleric's Bag</bold></gold><green>! Nobody else can craft it now.</green>"
+  bag-craft-unlocked-broadcast: "<yellow>The <gold><bold>Cleric's Bag</bold></gold> <yellow>was lost ({reason})! Its crafting recipe is unlocked again.</yellow>"
+  # Hunter Compass
+  wrong-dimension: "<red>You are not in the same dimension as your opponent.</red>"
+  being-hunted-actionbar: "<dark_red><bold>You are being hunted!</bold></dark_red>"
+  hunt-started-hunter: "<green>Hunt started on <white>{target}</white>! Follow your compass needle.</green>"
+  close-range-hunter: "<red><bold>CLOSE RANGE!</bold></red> <yellow>Within 500 blocks of <white>{target}</white> — 1-hour timer started & 3D tracking ray active!</yellow>"
+  close-range-target: "<dark_red><bold>HUNTER NEARBY!</bold></dark_red> <red>Survive for <white>1 hour</white> to escape!</red>"
+  dimension-paused-hunter: "<yellow>The player ran into another dimension. Hunting is paused. Go to that dimension to continue the hunting.</yellow>"
+  dimension-resumed-hunter: "<green>Entered the same dimension as <white>{target}</white>! Hunting has resumed.</green>"
+  dimension-resumed-target: "<dark_red><bold>The hunter entered your dimension! The hunt has resumed!</bold></dark_red>"
+  elytra-blocked: "<red>You cannot use an Elytra while being hunted!</red>"
+  trident-blocked: "<red>You cannot use a Trident while being hunted!</red>"
+  hunted-tp-blocked: "<red>You cannot teleport with commands while being hunted! <gray>(Pearls & Chorus Fruit allowed)</gray></red>"
+  disconnect-cancelled-hunter: "<yellow><white>{target}</white> disconnected (<white>Strike {strikes}/{max}</white>). Hunting session cancelled — you kept your Hunter Compass.</yellow>"
+  combat-log-death-broadcast: "<dark_red><bold>COMBAT LOG!</bold></dark_red> <red><white>{target}</white> disconnected for the 3rd time while being hunted and was executed!</red>"
+  heart-transferred-hunter: "<red><bold>❤ HEART CLAIMED!</bold></red> <green>You received 1 heart from <white>{target}</white>!</green>"
+  heart-lost-target: "<dark_red>You lost 1 heart to <white>{hunter}</white>!</dark_red>"
+  heart-none-left: "<gray><white>{target}</white> had no spare hearts left to transfer.</gray>"
+  heart-consumed: "<green>Consumed a <red><bold>❤ Stolen Heart</bold></red><green>! (+1 Max Heart)</green>"
+  heart-maxed: "<red>You are already at the maximum heart limit (<white>{max} hearts</white>).</red>"
+  hunting-over: "<gold><bold>The hunting is over.</bold></gold>"
+  target-escaped-broadcast: "<green><white>{target}</white> survived the 1-hour hunt and escaped!</green>"
+  already-hunting: "<yellow>You are already hunting <white>{target}</white>!</yellow>"
+  target-already-hunted: "<red><white>{target}</white> is already being hunted by someone else.</red>"
+  no-online-targets: "<gray>No eligible online players available to hunt.</gray>"
+  # Wizard's Crossbow
+  crossbow-craft-locked: "<red>The Wizard's Crossbow has already been crafted! Nobody else can craft it.</red>"
+  crossbow-craft-claimed-broadcast: "<green><white>{player}</white> has forged the <light_purple><bold>WIZARD'S CROSSBOW</bold></light_purple><green>! Nobody else can craft it now.</green>"
+  crossbow-craft-unlocked-broadcast: "<yellow>The <light_purple><bold>WIZARD'S CROSSBOW</bold></light_purple> <yellow>was lost ({reason})! Its crafting recipe is unlocked again.</yellow>"
+  arrow-selected: "<green>Selected <aqua>{arrow}</aqua><green>! Unlimited ammo active. <gray>(Next switch in {cd})</gray></green>"
+  arrow-already-selected: "<gray><white>{arrow}</white> is already selected.</gray>"
+  switch-on-cooldown: "<red>Arrow switch on cooldown: <white>{time}</white> remaining. <gray>(You can still fire unlimited arrows!)</gray></red>"
+  search-prompt: "<aqua>Type an arrow or potion name in chat to search <gray>(e.g. <white>strength</white>, <white>harming</white>, <white>spectral</white>, <white>ii</white>)</gray>. Type <yellow>clear</yellow> to reset or <red>cancel</red> to abort.</aqua>"
+  search-cancelled: "<gray>Arrow search cancelled.</gray>"
+  hold-crossbow-first: "<red>Hold the Wizard's Crossbow in your hand to open the Arrow Selection menu.</red>"
+  # Underworld / Forge / OSC
+  uw-command-blocked: "<red>Teleportation and home/spawn commands do not work in the Underworld.</red>"
+  uw-build-blocked: "<red>An ancient curse prevents altering blocks here.</red>"
+  uw-chamber-sealed: "<dark_purple>An unseen barrier seals the Forge Chamber. Only the Forge bearer may enter.</dark_purple>"
+  uw-nether-shortcut-blocked: "<red>The Farlands interfere with Nether portals past 15,000 blocks. Cross on foot to reach the 27k portal.</red>"
+  uw-escape-need-pearl: "<yellow>Throw your <aqua>Ender Pearl</aqua> <yellow>into the Soul Sand Stasis Chamber to leave your soul and warp back to Spawn.</yellow>"
+  uw-escape-success: "<aqua>You left your soul pearl in the Underworld Stasis Chamber! Anyone can flip the trapdoor to pull you back. Returning to Spawn...</aqua>"
+  uw-stasis-pulled-victim: "<dark_purple><bold>SOUL PULLED!</bold></dark_purple> <red><white>{puller}</white> flipped the Underworld stasis trapdoor and dragged you back!</red>"
+  uw-stasis-pulled-puller: "<dark_purple><bold>STASIS TRIGGERED!</bold></dark_purple> <green>Pulled <white>{players}</white> back into the Underworld!</green>"
+  uw-stasis-empty: "<gray>No online soul pearls are floating in the stasis chamber right now.</gray>"
+  forge-compass-locked: "<red>A Forge Compass already exists on this server! Strictly 1 can exist at a time (even for admins).</red>"
+  forge-revive-prompt: "<dark_purple><bold>Forge Anvil:</bold></dark_purple> <gray>Type the eliminated player's exact name in chat to revive them <dark_gray>(or type <red>cancel</red>)</dark_gray>.</gray>"
+  forge-revive-cooldown: "<red>The Forge Anvil is recharging: <white>{time}</white> remaining.</red>"
+  forge-revive-not-eliminated: "<red>Could not revive <white>{player}</white> (not 0-heart eliminated or invalid name). Cooldown was NOT used.</red>"
+  forge-revive-success: "<dark_purple><bold>REVIVED!</bold></dark_purple> <green><white>{player}</white> has been pulled back from elimination! <gray>(Forge Anvil cooldown: 24h)</gray></green>"
+  osc-no-ammo: "<red>No <white>{mode}</white> loaded! Return to the Underworld Forge Cannon Core to reload.</red>"
+  osc-locked: "<red><bold>TARGET LOCKED!</bold></red> <yellow>[{mode}]</yellow> <gray>at <white>{x}, {y}, {z}</white> — Reel in within 10s to FIRE!</gray>"
+  osc-fired: "<dark_red><bold>ORBITAL STRIKE LAUNCHED!</bold></dark_red> <yellow>[{mode}]</yellow> <gray>Impact in {sec}s...</gray>"
+  osc-blocked-area: "<red>Orbital strikes cannot be fired inside the Underworld or Spawn protection!</red>"
+  osc-reload-cooldown: "<red>Orbital Cannon Core is cooling down: <white>{time}</white> remaining.</red>"
+  osc-reloaded: "<green>Loaded <yellow>{mode}</yellow> onto your Orbital Strike Rod! <gray>(Core cooldown: 15m)</gray></green>"
+  reloaded: "<green>TearsSMPMythicItem configuration reloaded.</green>"
